@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Real Gangster ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background-color:black;
+background-image:url("background.jpg");
+background-size:contain;
+background-position:center;
+background-repeat:no-repeat;
+overflow:hidden;
+font-family:sans-serif;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:red;
+color:white;
+cursor:pointer;
+}
+
+.heart{
+position:absolute;
+top:-10px;
+color:red;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 style="color:white;">wassup</h1>
+
+<button onclick="nextPage()">do you know who is the real mfing gangster ?</button>
+
+<script>
+
+function nextPage(){
+window.location.href="gangster.jpg";
+}
+
+function hearts(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(hearts,300);
+
+</script>
+
+</body>
+</html>
